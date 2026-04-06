@@ -1,0 +1,73 @@
+name: exchangeyear
+description: "ExchangeYear — Your Exchange Journey. All in One Place."
+version: 1.0.0+1
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Networking
+  dio: ^5.4.0
+  pretty_dio_logger: ^1.3.1
+
+  # State Management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Navigation
+  go_router: ^13.2.1
+
+  # Data Models
+  freezed_annotation: ^2.4.1
+  json_annotation: ^4.8.1
+
+  # Secure Storage
+  flutter_secure_storage: ^9.0.0
+
+  # Camera & Images
+  camera: ^0.10.5+9
+  image_picker: ^1.0.7
+  image: ^4.1.7
+
+  # Permissions
+  permission_handler: ^11.3.0
+
+  # Push Notifications (Firebase)
+  firebase_core: ^2.27.0
+  firebase_messaging: ^14.7.19
+
+  # WebSockets (Laravel Reverb uses Pusher protocol)
+  pusher_channels_flutter: ^2.2.3
+
+  # UI Helpers
+  cached_network_image: ^3.3.1
+  shimmer: ^3.0.0
+
+  # Utilities
+  intl: ^0.19.0
+  url_launcher: ^6.2.5
+  share_plus: ^7.2.2
+  path_provider: ^2.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: ^2.4.8
+  riverpod_generator: ^2.3.11
+  freezed: ^2.4.7
+  json_serializable: ^6.7.1
+  flutter_lints: ^3.0.0
+  mockito: ^5.4.4
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/fonts/
+    - assets/stickers/
