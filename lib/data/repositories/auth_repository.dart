@@ -8,6 +8,7 @@ abstract class AuthRepository {
     required String email, 
     required String password,
     required String role,
+    String? documentPath,
   });
   Future<void> logout();
 }

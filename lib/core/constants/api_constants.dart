@@ -1,9 +1,11 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 class ApiConstants {
   ApiConstants._();
 
-  // ── Change to production URL when deploying ──
-  static const String baseUrl = 'http://localhost:8000/api';
-  static const String wsUrl   = 'ws://localhost:8080';
+  // ── Loaded from .env file ──
+  static String get baseUrl => dotenv.get('API_BASE_URL', fallback: 'http://localhost:8000/api');
+  static String get wsUrl   => dotenv.get('API_WS_URL', fallback: 'ws://localhost:8000');
 
   // Auth
   static const String register      = '/auth/register';

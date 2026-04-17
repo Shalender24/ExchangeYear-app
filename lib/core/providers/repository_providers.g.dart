@@ -23,7 +23,7 @@ final agencyRepositoryProvider = AutoDisposeProvider<AgencyRepository>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef AgencyRepositoryRef = AutoDisposeProviderRef<AgencyRepository>;
-String _$authRepositoryHash() => r'195d359be887e7eb60fa4a346d0f78598d25626e';
+String _$authRepositoryHash() => r'be259eb4d54c822281726db4c43dc22d2f623437';
 
 /// See also [authRepository].
 @ProviderFor(authRepository)

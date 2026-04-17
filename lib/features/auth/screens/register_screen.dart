@@ -84,6 +84,12 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     if (value == null || value.isEmpty) {
                       return 'Please enter your email.';
                     }
+                    final bool emailValid = 
+                      RegExp(r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
+                        .hasMatch(value);
+                    if (!emailValid) {
+                      return 'Please enter a valid email address.';
+                    }
                     return null;
                   },
                 ),
@@ -95,9 +101,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   ),
                   obscureText: true,
                   validator: (value) {
-                    if (value == null || value.length < 6) {
-                      return 'Password must be at least 6 characters.';
+                    if (value == null || value.isEmpty) {
+                      return 'Please enter a password.';
                     }
+                    if (value.length < 8) {
+                      return 'Password must be at least 8 characters.';
+                    }
+                    // Optional: add more complexity checks if desired
                     return null;
                   },
                 ),
@@ -105,6 +115,12 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 ElevatedButton(
                   onPressed: _nextStep,
                   child: const Text('Continue'),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'Your password must be at least 8 characters long.',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey),
+                  textAlign: TextAlign.center,
                 ),
               ],
             ),

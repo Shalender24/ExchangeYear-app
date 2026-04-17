@@ -3,8 +3,9 @@ import '../../data/repositories/agency_repository.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../data/repositories/review_repository.dart';
 import '../../data/repositories/mock_agency_repository.dart';
-import '../../data/repositories/mock_auth_repository.dart';
 import '../../data/repositories/mock_review_repository.dart';
+import '../../data/repositories/dio_auth_repository.dart';
+import 'dio_provider.dart';
 
 part 'repository_providers.g.dart';
 
@@ -15,7 +16,9 @@ AgencyRepository agencyRepository(AgencyRepositoryRef ref) {
 
 @riverpod
 AuthRepository authRepository(AuthRepositoryRef ref) {
-  return MockAuthRepository();
+  final dio = ref.watch(dioProvider);
+  final storage = ref.watch(secureStorageProvider);
+  return DioAuthRepository(dio, storage);
 }
 
 @riverpod

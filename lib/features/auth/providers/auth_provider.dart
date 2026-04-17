@@ -1,14 +1,12 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../data/models/user.dart';
 import '../../../data/repositories/auth_repository.dart';
-import '../../../data/repositories/mocks/mock_auth_repository.dart';
+import '../../../core/providers/repository_providers.dart';
+
 
 part 'auth_provider.g.dart';
 
-@riverpod
-AuthRepository authRepository(AuthRepositoryRef ref) {
-  return MockAuthRepository();
-}
+
 
 @riverpod
 class Auth extends _$Auth {
@@ -29,6 +27,7 @@ class Auth extends _$Auth {
     required String email,
     required String password,
     required String role,
+    String? documentPath,
   }) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() async {
@@ -37,6 +36,7 @@ class Auth extends _$Auth {
         email: email,
         password: password,
         role: role,
+        documentPath: documentPath,
       );
     });
   }
